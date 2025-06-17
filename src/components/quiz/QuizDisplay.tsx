@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useQuiz } from "@/context/QuizContext";
@@ -16,6 +17,7 @@ export default function QuizDisplay() {
     userAnswers,
     answerQuestion,
     nextQuestion,
+    previousQuestion, // Get previousQuestion function
     calculateScore,
     resetQuiz,
     quizTitle,
@@ -50,13 +52,17 @@ export default function QuizDisplay() {
     if (currentQuestionIndex < totalQuestions - 1) {
       nextQuestion();
     } else {
-      calculateScore(); 
+      calculateScore();
       router.push("/quiz/results");
     }
   };
+
+  const handlePreviousQuestion = () => {
+    previousQuestion();
+  };
   
   const handleReset = () => {
-    resetQuiz(); 
+    resetQuiz();
   };
 
   return (
@@ -82,8 +88,11 @@ export default function QuizDisplay() {
         selectedAnswer={userAnswers[currentQuestionIndex]}
         onAnswerSelect={handleAnswerSelect}
         onSubmitAnswer={handleSubmitAnswer}
+        onPreviousQuestion={handlePreviousQuestion} // Pass handler
+        isFirstQuestion={currentQuestionIndex === 0} // Pass flag
         isLastQuestion={currentQuestionIndex === totalQuestions - 1}
       />
     </div>
   );
 }
+

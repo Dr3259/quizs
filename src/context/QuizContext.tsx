@@ -20,7 +20,8 @@ interface QuizState {
 interface QuizContextType extends QuizState {
   startQuiz: () => void;
   answerQuestion: (answerText: string) => void;
-  nextQuestion: () => number; 
+  nextQuestion: () => number;
+  previousQuestion: () => number; // New function
   calculateScore: () => void;
   resetQuiz: () => void;
 }
@@ -73,13 +74,26 @@ export const QuizProvider = ({ children }: { children: ReactNode }) => {
     let newIndex = -1;
     setState((prevState) => {
       if (!prevState.quiz || prevState.currentQuestionIndex >= prevState.quiz.length - 1) {
-        return prevState; 
+        return prevState;
       }
       newIndex = prevState.currentQuestionIndex + 1;
       return { ...prevState, currentQuestionIndex: newIndex };
     });
     return newIndex;
   }, []);
+
+  const previousQuestion = useCallback((): number => {
+    let newIndex = -1;
+    setState((prevState) => {
+      if (prevState.currentQuestionIndex <= 0) {
+        return prevState;
+      }
+      newIndex = prevState.currentQuestionIndex - 1;
+      return { ...prevState, currentQuestionIndex: newIndex };
+    });
+    return newIndex;
+  }, []);
+
 
   const calculateScore = useCallback(() => {
     setState((prevState) => {
@@ -97,7 +111,7 @@ export const QuizProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const resetQuiz = useCallback(() => {
-    startQuiz(); 
+    startQuiz();
   }, [startQuiz]);
 
   return (
@@ -107,6 +121,7 @@ export const QuizProvider = ({ children }: { children: ReactNode }) => {
         startQuiz,
         answerQuestion,
         nextQuestion,
+        previousQuestion, // Expose new function
         calculateScore,
         resetQuiz,
       }}
@@ -123,3 +138,4 @@ export const useQuiz = (): QuizContextType => {
   }
   return context;
 };
+
