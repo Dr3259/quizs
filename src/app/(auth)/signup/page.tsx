@@ -1,6 +1,7 @@
 import SignupForm from "@/components/auth/SignupForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default function SignupPage() {
   return (
