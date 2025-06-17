@@ -1,13 +1,13 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Brain, HeartHandshake, Baby } from 'lucide-react';
+import { ArrowRight, Brain, HeartHandshake, Baby, Star } from 'lucide-react';
 import Image from 'next/image';
 
 export default function HomePage() {
   return (
     <div className="flex flex-col items-center justify-center text-center">
-      <section className="w-full py-16 md:py-24 lg:py-32 bg-gradient-to-br from-primary/10 to-background/50 rounded-xl shadow-lg">
+      <section className="w-full py-16 md:py-24 lg:py-32 bg-gradient-to-br from-primary/5 to-background/30 rounded-xl shadow-lg">
         <div className="container px-4 md:px-6">
           <div className="grid gap-10 lg:grid-cols-[1fr_450px] lg:gap-16 xl:grid-cols-[1fr_550px]">
             <div className="flex flex-col justify-center space-y-7 text-left">
@@ -34,11 +34,11 @@ export default function HomePage() {
             </div>
             <Image
               src="https://placehold.co/600x450.png" 
-              data-ai-hint="thoughtful journey"
+              data-ai-hint="wise parent"
               width="600"
               height="450"
               alt="主图 - 父母与孩子"
-              className="mx-auto aspect-[4/3] overflow-hidden rounded-xl object-cover sm:w-full lg:order-last shadow-lg border border-border/50"
+              className="mx-auto aspect-[4/3] overflow-hidden rounded-xl object-cover sm:w-full lg:order-last shadow-lg border border-border/30"
             />
           </div>
         </div>
@@ -60,7 +60,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="mx-auto grid max-w-5xl items-start gap-10 sm:grid-cols-2 md:gap-12 lg:grid-cols-3 lg:gap-16 mt-16">
-            <div className="grid gap-4 p-8 rounded-lg bg-card shadow-md hover:shadow-xl transition-shadow border border-border/50">
+            <div className="grid gap-4 p-8 rounded-lg bg-card shadow-md hover:shadow-xl transition-shadow border border-border/30">
               <div className="flex items-center gap-4">
                 <Brain className="h-10 w-10 text-primary" />
                 <h3 className="text-xl font-bold font-headline text-card-foreground">深度思考题</h3>
@@ -69,7 +69,7 @@ export default function HomePage() {
                 围绕育儿观念、情绪管理、家庭责任等关键主题设计，引发深入思考。
               </p>
             </div>
-            <div className="grid gap-4 p-8 rounded-lg bg-card shadow-md hover:shadow-xl transition-shadow border border-border/50">
+            <div className="grid gap-4 p-8 rounded-lg bg-card shadow-md hover:shadow-xl transition-shadow border border-border/30">
                <div className="flex items-center gap-4">
                 <HeartHandshake className="h-10 w-10 text-primary" />
                 <h3 className="text-xl font-bold font-headline text-card-foreground">综合能力评估</h3>
@@ -78,7 +78,7 @@ export default function HomePage() {
                 考察您在沟通、耐心、应变及爱的能力等多方面素质。
               </p>
             </div>
-            <div className="grid gap-4 p-8 rounded-lg bg-card shadow-md hover:shadow-xl transition-shadow border border-border/50">
+            <div className="grid gap-4 p-8 rounded-lg bg-card shadow-md hover:shadow-xl transition-shadow border border-border/30">
               <div className="flex items-center gap-4">
                 <Baby className="h-10 w-10 text-primary" />
                 <h3 className="text-xl font-bold font-headline text-card-foreground">育儿成熟度考量</h3>
