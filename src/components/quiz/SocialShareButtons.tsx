@@ -6,8 +6,8 @@ import { useToast } from "@/hooks/use-toast";
 import { useState, useEffect } from 'react';
 
 interface SocialShareButtonsProps {
-  score: number;
-  totalQuestions: number;
+  score: number; // This will now be percentage score
+  totalQuestions: number; // This will be 100 (for percentage)
   quizTopic: string;
 }
 
@@ -21,7 +21,8 @@ export default function SocialShareButtons({ score, totalQuestions, quizTopic }:
 
   if (!pageUrl) return null;
 
-  const shareText = `我在关于“${quizTopic}”的亲子专家问答中获得了 ${totalQuestions} 分中的 ${score} 分！你对育儿了解多少？`;
+  // Score is now a percentage
+  const shareText = `我在关于“${quizTopic}”的人生大事评测中，观点契合度达到了 ${score}%！你也来测测看对未来的规划吧！`;
 
   const shareActions = [
     {
@@ -40,7 +41,7 @@ export default function SocialShareButtons({ score, totalQuestions, quizTopic }:
         action: async () => {
             try {
                 await navigator.share({
-                    title: `我的亲子专家问答成绩！`,
+                    title: `我的人生大事评测结果！`,
                     text: shareText,
                     url: pageUrl,
                 });
@@ -58,7 +59,7 @@ export default function SocialShareButtons({ score, totalQuestions, quizTopic }:
 
   return (
     <div className="mt-8">
-      <h3 className="text-lg font-semibold mb-3 text-center text-foreground/80">分享您的成就！</h3>
+      <h3 className="text-lg font-semibold mb-3 text-center text-foreground/80">分享您的思考！</h3>
       <div className="flex justify-center items-center gap-3 flex-wrap">
         {shareActions.map((action) => (
           <Button

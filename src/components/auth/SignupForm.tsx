@@ -53,7 +53,7 @@ export default function SignupForm() {
       }
       toast({
         title: "账户创建成功！",
-        description: "欢迎来到亲子专家问答！",
+        description: "欢迎加入人生大事评测！",
       });
       router.push("/");
     } catch (error: any) {
@@ -78,7 +78,7 @@ export default function SignupForm() {
             <FormItem>
               <FormLabel>显示名称</FormLabel>
               <FormControl>
-                <Input placeholder="您的姓名" {...field} />
+                <Input placeholder="您的姓名或昵称" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>

@@ -10,7 +10,7 @@ export default function LoginPage() {
         <CardHeader className="text-center">
           <CardTitle className="text-3xl font-bold font-headline text-primary-foreground/90">欢迎回来！</CardTitle>
           <CardDescription className="text-muted-foreground">
-            登录以继续您的亲子专家问答之旅。
+            登录以继续您的人生大事评测之旅。
           </CardDescription>
         </CardHeader>
         <CardContent>

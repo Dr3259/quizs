@@ -46,7 +46,7 @@ export default function LoginForm() {
       await signInWithEmailAndPassword(auth, values.email, values.password);
       toast({
         title: "登录成功！",
-        description: "欢迎回到亲子专家问答！",
+        description: "欢迎回到人生大事评测！",
       });
       router.push("/");
     } catch (error: any) {

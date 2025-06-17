@@ -23,20 +23,22 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2, Wand2 } from "lucide-react";
 
 const quizGeneratorSchema = z.object({
-  topic: z.string().min(2, { message: "主题至少需要2个字符。" }).max(50, { message: "主题最多不超过50个字符。" }),
-  ageRange: z.string().min(1, { message: "请选择一个年龄段。" }),
-  numberOfQuestions: z.coerce.number().min(1, { message: "最少1个问题。" }).max(10, { message: "最多10个问题。" }),
+  topic: z.string().min(2, { message: "主题至少需要2个字符。" }).max(100, { message: "主题最多不超过100个字符。" }),
+  ageRange: z.string().min(1, { message: "请选择一个人生阶段。" }),
+  numberOfQuestions: z.coerce.number().min(3, { message: "最少3个问题。" }).max(10, { message: "最多10个问题。" }),
 });
 
 type QuizGeneratorFormValues = z.infer<typeof quizGeneratorSchema>;
 
-const ageRanges = [
-  "新生儿 (0-3 个月)",
-  "婴儿 (3-12 个月)",
-  "幼儿 (1-3 岁)",
-  "学龄前 (3-5 岁)",
-  "学龄期 (6-12 岁)",
-  "青少年 (13-18 岁)",
+const lifeStages = [
+  "单身探索期",
+  "恋爱磨合期",
+  "婚姻筹备期",
+  "新婚适应期",
+  "备孕进行时",
+  "新手爸妈期",
+  "孩子成长期",
+  "空巢家庭期",
 ];
 
 export default function QuizGeneratorForm() {
@@ -47,8 +49,8 @@ export default function QuizGeneratorForm() {
   const form = useForm<QuizGeneratorFormValues>({
     resolver: zodResolver(quizGeneratorSchema),
     defaultValues: {
-      topic: "通用育儿技巧",
-      ageRange: "幼儿 (1-3 岁)",
+      topic: "对婚姻的期望和责任",
+      ageRange: "恋爱磨合期",
       numberOfQuestions: 5,
     },
   });
@@ -66,8 +68,8 @@ export default function QuizGeneratorForm() {
       if (result.quiz && result.quiz.length > 0) {
         startQuiz(result.quiz, { topic: values.topic, ageRange: values.ageRange, numberOfQuestions: values.numberOfQuestions });
         toast({
-          title: "问答已生成！",
-          description: "您的问答已准备就绪，开始吧！",
+          title: "评测已生成！",
+          description: "您的专属问答已准备就绪，开始深入思考吧！",
         });
         router.push("/quiz/take");
       } else {
@@ -97,16 +99,16 @@ export default function QuizGeneratorForm() {
           name="topic"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-lg">问答主题</FormLabel>
+              <FormLabel className="text-lg">评测主题</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="例如：睡眠训练、营养、积极管教"
+                  placeholder="例如：共同成长、育儿理念、家庭财务规划、婆媳关系处理"
                   className="resize-none"
                   {...field}
                 />
               </FormControl>
               <FormDescription>
-                输入育儿问答的具体主题。
+                输入您想深入思考的具体主题。
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -118,23 +120,23 @@ export default function QuizGeneratorForm() {
           name="ageRange"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-lg">孩子年龄段</FormLabel>
+              <FormLabel className="text-lg">人生阶段/关系状态</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="选择一个年龄段" />
+                    <SelectValue placeholder="选择您当前的阶段" />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  {ageRanges.map((range) => (
-                    <SelectItem key={range} value={range}>
-                      {range}
+                  {lifeStages.map((stage) => (
+                    <SelectItem key={stage} value={stage}>
+                      {stage}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
               <FormDescription>
-                选择此问答应关注的年龄段。
+                选择此评测应侧重的阶段。
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -148,10 +150,10 @@ export default function QuizGeneratorForm() {
             <FormItem>
               <FormLabel className="text-lg">问题数量</FormLabel>
               <FormControl>
-                <Input type="number" min="1" max="10" {...field} />
+                <Input type="number" min="3" max="10" {...field} />
               </FormControl>
               <FormDescription>
-                问答应包含多少个问题？ (1-10)
+                评测应包含多少个问题？ (3-10)
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -164,7 +166,7 @@ export default function QuizGeneratorForm() {
           ) : (
             <Wand2 className="mr-2 h-5 w-5" />
           )}
-          生成问答
+          生成评测问答
         </Button>
       </form>
     </Form>

@@ -33,14 +33,14 @@ export default function QuizDisplay() {
       <div className="flex flex-col items-center justify-center h-full text-center p-8">
         <Card className="w-full max-w-md shadow-lg">
             <CardHeader>
-                <CardTitle className="text-2xl font-headline">未加载问答</CardTitle>
+                <CardTitle className="text-2xl font-headline">未加载评测</CardTitle>
             </CardHeader>
             <CardContent>
                 <CardDescription className="mb-4">
-                似乎没有准备好的问答，请先创建一个。
+                似乎没有准备好的评测问答，请先创建一个。
                 </CardDescription>
                 <Button onClick={() => router.push('/generate-quiz')}>
-                创建问答
+                创建评测
                 </Button>
             </CardContent>
         </Card>
@@ -60,7 +60,7 @@ export default function QuizDisplay() {
     if (currentQuestionIndex < totalQuestions - 1) {
       nextQuestion();
     } else {
-      calculateScore();
+      calculateScore(); // Calculate score before navigating
       router.push("/quiz/results");
     }
   };
@@ -75,15 +75,15 @@ export default function QuizDisplay() {
       <div className="flex justify-between items-center">
         <div>
             <h1 className="text-3xl font-bold font-headline text-primary-foreground/90">{quizSettings.topic}</h1>
-            <p className="text-muted-foreground">年龄段: {quizSettings.ageRange}</p>
+            <p className="text-muted-foreground">人生阶段: {quizSettings.ageRange}</p>
         </div>
         <Button variant="outline" size="sm" onClick={handleResetQuiz} className="text-destructive-foreground border-destructive hover:bg-destructive/10 hover:text-destructive">
-          <RotateCcw className="mr-2 h-4 w-4" /> 重置问答
+          <RotateCcw className="mr-2 h-4 w-4" /> 重置评测
         </Button>
       </div>
 
       <div className="space-y-2">
-        <Progress value={progressPercentage} aria-label={`问答进度: ${Math.round(progressPercentage)}%`} className="w-full h-3 [&>div]:bg-primary transition-all duration-300"/>
+        <Progress value={progressPercentage} aria-label={`评测进度: ${Math.round(progressPercentage)}%`} className="w-full h-3 [&>div]:bg-primary transition-all duration-300"/>
         <p className="text-sm text-right text-muted-foreground">第 {currentQuestionIndex + 1} / {totalQuestions} 题</p>
       </div>
 

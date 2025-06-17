@@ -6,8 +6,8 @@ import Header from '@/components/layout/Header';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: '亲子专家问答',
-  description: '专为家长打造的终极问答平台，测试您的育儿知识。',
+  title: '人生大事评测',
+  description: '通过专业的问答，助您深入思考婚姻、生育及为人父母的准备度。',
 };
 
 export default function RootLayout({
