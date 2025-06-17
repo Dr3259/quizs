@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import QuizQuestionClient from "./QuizQuestionClient";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "../ui/button";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, Loader2 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
 
 export default function QuizDisplay() {
@@ -17,33 +17,24 @@ export default function QuizDisplay() {
     answerQuestion,
     nextQuestion,
     calculateScore,
-    resetQuiz,
-    quizSettings,
+    resetQuiz, // Renamed from handleResetQuiz for clarity, actual reset logic is in context
+    quizTitle,
+    startQuiz, // Added startQuiz to initialize if not already
   } = useQuiz();
   const router = useRouter();
 
   useEffect(() => {
+    // If there's no quiz data in context, initialize it with predefined questions
     if (!quiz) {
-      router.replace("/generate-quiz");
+      startQuiz();
     }
-  }, [quiz, router]);
+  }, [quiz, startQuiz]);
 
-  if (!quiz || !quizSettings) {
+  if (!quiz || !quizTitle) {
     return (
-      <div className="flex flex-col items-center justify-center h-full text-center p-8">
-        <Card className="w-full max-w-md shadow-lg">
-            <CardHeader>
-                <CardTitle className="text-2xl font-headline">未加载评测</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <CardDescription className="mb-4">
-                似乎没有准备好的评测问答，请先创建一个。
-                </CardDescription>
-                <Button onClick={() => router.push('/generate-quiz')}>
-                创建评测
-                </Button>
-            </CardContent>
-        </Card>
+      <div className="flex flex-col items-center justify-center h-[calc(100vh-200px)] text-center p-8">
+        <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
+        <p className="text-muted-foreground">正在加载评测题目...</p>
       </div>
     );
   }
@@ -65,19 +56,18 @@ export default function QuizDisplay() {
     }
   };
   
-  const handleResetQuiz = () => {
-    resetQuiz();
-    router.push("/generate-quiz");
+  const handleReset = () => {
+    resetQuiz(); // This now calls startQuiz() internally in the context
+    // No need to navigate, as startQuiz resets the state and QuizDisplay will re-render
   };
 
   return (
     <div className="container mx-auto max-w-2xl py-8 space-y-8">
       <div className="flex justify-between items-center">
         <div>
-            <h1 className="text-3xl font-bold font-headline text-primary-foreground/90">{quizSettings.topic}</h1>
-            <p className="text-muted-foreground">人生阶段: {quizSettings.ageRange}</p>
+            <h1 className="text-3xl font-bold font-headline text-primary-foreground/90">{quizTitle}</h1>
         </div>
-        <Button variant="outline" size="sm" onClick={handleResetQuiz} className="text-destructive-foreground border-destructive hover:bg-destructive/10 hover:text-destructive">
+        <Button variant="outline" size="sm" onClick={handleReset} className="text-destructive-foreground border-destructive hover:bg-destructive/10 hover:text-destructive">
           <RotateCcw className="mr-2 h-4 w-4" /> 重置评测
         </Button>
       </div>

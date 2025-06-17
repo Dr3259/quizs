@@ -6,23 +6,25 @@ import { useToast } from "@/hooks/use-toast";
 import { useState, useEffect } from 'react';
 
 interface SocialShareButtonsProps {
-  score: number; // This will now be percentage score
+  score: number; // Percentage score
   totalQuestions: number; // This will be 100 (for percentage)
   quizTopic: string;
 }
 
-export default function SocialShareButtons({ score, totalQuestions, quizTopic }: SocialShareButtonsProps) {
+export default function SocialShareButtons({ score, quizTopic }: SocialShareButtonsProps) {
   const { toast } = useToast();
   const [pageUrl, setPageUrl] = useState("");
 
   useEffect(() => {
-    setPageUrl(window.location.href);
+    // Ensure this runs only on the client
+    if (typeof window !== "undefined") {
+      setPageUrl(window.location.href);
+    }
   }, []);
 
   if (!pageUrl) return null;
 
-  // Score is now a percentage
-  const shareText = `我在关于“${quizTopic}”的人生大事评测中，观点契合度达到了 ${score}%！你也来测测看对未来的规划吧！`;
+  const shareText = `我在“${quizTopic}”中获得了 ${score}% 的分数！你也来测测看对人生大事的准备度吧！`;
 
   const shareActions = [
     {
@@ -35,7 +37,11 @@ export default function SocialShareButtons({ score, totalQuestions, quizTopic }:
       icon: <Facebook className="h-5 w-5" />,
       url: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}&quote=${encodeURIComponent(shareText)}`,
     },
-    ...(typeof navigator !== 'undefined' && navigator.share ? [{
+  ];
+
+  // Conditionally add Web Share API button if available
+  if (typeof navigator !== 'undefined' && navigator.share) {
+    shareActions.push({
         name: "分享",
         icon: <Share2 className="h-5 w-5" />,
         action: async () => {
@@ -54,19 +60,20 @@ export default function SocialShareButtons({ score, totalQuestions, quizTopic }:
                 });
             }
         }
-    }] : [])
-  ];
+    } as any); // Added 'as any' to satisfy TypeScript for conditional structure
+  }
+
 
   return (
     <div className="mt-8">
-      <h3 className="text-lg font-semibold mb-3 text-center text-foreground/80">分享您的思考！</h3>
+      <h3 className="text-lg font-semibold mb-3 text-center text-foreground/80">分享您的评测结果！</h3>
       <div className="flex justify-center items-center gap-3 flex-wrap">
         {shareActions.map((action) => (
           <Button
             key={action.name}
             variant="outline"
             size="lg"
-            onClick={action.action ? action.action : () => window.open(action.url, "_blank", "noopener,noreferrer")}
+            onClick={action.url ? () => window.open(action.url, "_blank", "noopener,noreferrer") : action.action}
             className="border-primary text-primary hover:bg-primary/10 transition-transform hover:scale-105 shadow"
             aria-label={`分享到 ${action.name}`}
           >

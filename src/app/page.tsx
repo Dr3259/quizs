@@ -15,13 +15,13 @@ export default function HomePage() {
                   欢迎来到人生大事评测！
                 </h1>
                 <p className="max-w-[600px] text-foreground/80 md:text-xl">
-                  通过我们由 AI 驱动的深度问答，助您审视对婚姻、生育及为人父母的准备度，规划幸福人生蓝图。
+                  通过一系列深度思考题，助您审视对婚姻、生育及为人父母的准备度，规划幸福人生蓝图。
                 </p>
               </div>
               <div className="flex flex-col gap-3 min-[400px]:flex-row">
                 <Button size="lg" asChild className="bg-primary text-primary-foreground hover:bg-primary/80 shadow-md transition-transform hover:scale-105">
-                  <Link href="/generate-quiz">
-                    开始您的第一次评测
+                  <Link href="/quiz/take">
+                    开始评测
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
@@ -64,10 +64,10 @@ export default function HomePage() {
             <div className="grid gap-2 p-6 rounded-lg bg-card shadow-md hover:shadow-xl transition-shadow">
               <div className="flex items-center gap-2">
                 <Brain className="h-8 w-8 text-primary" />
-                <h3 className="text-xl font-bold font-headline text-card-foreground">AI 智能问答</h3>
+                <h3 className="text-xl font-bold font-headline text-card-foreground">深度思考题</h3>
               </div>
               <p className="text-sm text-muted-foreground">
-                针对婚姻观念、育儿能力、家庭责任等主题生成个性化深度问答。
+                围绕婚姻观念、育儿能力、家庭责任等关键主题设计，引发深入思考。
               </p>
             </div>
             <div className="grid gap-2 p-6 rounded-lg bg-card shadow-md hover:shadow-xl transition-shadow">

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
-import { Home, LogIn, LogOut, UserCircle2, FilePlus2 } from "lucide-react";
+import { Home, LogIn, LogOut, UserCircle2, FileText } from "lucide-react"; // Changed FilePlus2 to FileText
 
 export default function Header() {
   const { user, loading, signOut } = useAuth();
@@ -21,8 +21,8 @@ export default function Header() {
             </Link>
           </Button>
           <Button variant="ghost" size="sm" asChild className="text-primary-foreground hover:bg-primary-foreground/10">
-            <Link href="/generate-quiz">
-              <FilePlus2 className="mr-1 h-4 w-4" /> 创建评测
+            <Link href="/quiz/take">
+              <FileText className="mr-1 h-4 w-4" /> 开始评测
             </Link>
           </Button>
           {loading ? (

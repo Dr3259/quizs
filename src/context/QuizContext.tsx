@@ -1,34 +1,27 @@
 
 "use client";
 
-import type { GenerateQuizOutput } from "@/ai/flows/generate-quiz";
 import type { ReactNode } from "react";
 import { createContext, useContext, useState, useCallback } from "react";
+import { predefinedQuizQuestions, type PredefinedQuizQuestion, defaultQuizTitle } from "@/lib/predefined-quiz";
 
-// QuizQuestion's 'correctAnswer' now represents a detailed explanation or ideal perspective,
-// not necessarily a single "right" choice from 'answers'.
-export type QuizQuestion = GenerateQuizOutput["quiz"][number];
+// 更新 QuizQuestion 类型以匹配预定义题目的结构
+export type QuizQuestion = PredefinedQuizQuestion;
 
 interface QuizState {
   quiz: QuizQuestion[] | null;
   currentQuestionIndex: number;
-  userAnswers: string[]; // Stores the user's selected answer string
-  score: number | null; // Represents alignment with 'ideal perspectives' (percentage)
-  quizSettings: {
-    topic: string;
-    ageRange: string;
-    numberOfQuestions: number;
-  } | null;
-  isLoading: boolean;
+  userAnswers: string[]; // 存储用户选择的答案字符串
+  score: number | null; // 代表答对的题目数量
+  quizTitle: string | null;
 }
 
 interface QuizContextType extends QuizState {
-  startQuiz: (quizData: QuizQuestion[], settings: QuizState['quizSettings']) => void;
+  startQuiz: () => void;
   answerQuestion: (answer: string) => void;
-  nextQuestion: () => number; // Returns new index or -1 if finished
+  nextQuestion: () => number; // 返回新的索引，如果结束则为 -1
   calculateScore: () => void;
   resetQuiz: () => void;
-  setLoading: (loading: boolean) => void;
 }
 
 const QuizContext = createContext<QuizContextType | undefined>(undefined);
@@ -38,20 +31,21 @@ const initialState: QuizState = {
   currentQuestionIndex: 0,
   userAnswers: [],
   score: null,
-  quizSettings: null,
-  isLoading: false,
+  quizTitle: null,
 };
 
 export const QuizProvider = ({ children }: { children: ReactNode }) => {
   const [state, setState] = useState<QuizState>(initialState);
 
-  const startQuiz = useCallback((quizData: QuizQuestion[], settings: QuizState['quizSettings']) => {
+  const startQuiz = useCallback(() => {
+    const questions = predefinedQuizQuestions;
     setState({
       ...initialState,
-      quiz: quizData,
-      userAnswers: new Array(quizData.length).fill(""),
-      quizSettings: settings,
-      isLoading: false,
+      quiz: questions,
+      userAnswers: new Array(questions.length).fill(""),
+      quizTitle: defaultQuizTitle, // 使用预定义的标题
+      currentQuestionIndex: 0, // 确保从第一题开始
+      score: null, // 重置分数
     });
   }, []);
 
@@ -76,62 +70,23 @@ export const QuizProvider = ({ children }: { children: ReactNode }) => {
     return newIndex;
   }, []);
 
-  // For this type of quiz, "score" might represent how many times the user's answer
-  // matched an answer that leads to the "correctAnswer" (explanation/ideal perspective).
-  // Or, more simply, it can be a count of completed questions for progress,
-  // and the "result" page focuses on reflection rather than a traditional score.
-  // For now, let's make the "score" represent a count of questions where the user's answer
-  // was one of the provided options that the AI also thought was leading to the explanation
-  // (assuming the "correctAnswer" field in the schema is an explanation that might be implicitly tied to one of the "answers").
-  // Given the AI prompt change, `correctAnswer` is an explanation.
-  // The "score" will represent how many user-selected answers align with the choice that leads to the explanation.
-  // This is tricky if the AI doesn't explicitly link one of its `answers` to the `correctAnswer` explanation.
-  //
-  // Simpler approach: Score represents how many answers the user provided that align with *any* of the AI's provided "answers"
-  // IF the "correctAnswer" is meant to be one of the "answers".
-  // Given the new prompt: `correctAnswer` is an EXPLANATION.
-  // The "score" will be how many user's chosen `answers` match the AI's `answers[0]` (assuming AI provides the "best" option first, then explains it in `correctAnswer`).
-  // This is an assumption.
-  //
-  // Let's redefine score for this context:
-  // Since the AI prompt says "correctAnswer" is an explanation, there's no single right/wrong for scoring in the traditional sense.
-  // The "score" in QuizContext will represent how many answers the user selected, aligning with any of the options for that question.
-  // If the `correctAnswer` field from AI is one of the `answers` options, then traditional scoring can be used.
-  // The new prompt implies `correctAnswer` is *not* one of the `answers` options, but an explanation for the ideal choice.
-  // For a "score" to make sense, we need a way to determine which answer choice is "best".
-  // The simplest interpretation that fits the existing structure *without changing the Zod schema for output too much*
-  // is to assume the AI is still meant to designate one of the `answers` as "correct" in the sense that it's the most aligned with mature thinking,
-  // and then `correctAnswer` (the field name) is actually an *explanation* for *that* choice.
-  //
-  // Revisiting the AI prompt: "correctAnswer: z.string().describe('问题的参考答案或更优选项的解释。')"
-  // This suggests `correctAnswer` is the explanation of the "best" option. It does NOT say which option is best.
-  // This makes scoring difficult.
-  //
-  // For now, to keep `calculateScore` functional:
-  // Let's assume the first answer in the `answers` array provided by the AI is implicitly the "most aligned" or "best" option.
-  // This is an arbitrary choice but makes scoring possible without schema changes.
-  // The results page will focus more on reflection.
   const calculateScore = useCallback(() => {
     setState((prevState) => {
       if (!prevState.quiz) return prevState;
-      let alignedAnswers = 0;
+      let correctAnswersCount = 0;
       prevState.quiz.forEach((question, index) => {
-        // Assume the first answer option is the "ideal" one for scoring purposes.
-        if (question.answers.length > 0 && prevState.userAnswers[index] === question.answers[0]) {
-          alignedAnswers++;
+        const userAnswer = prevState.userAnswers[index];
+        if (userAnswer === question.answers[question.correctAnswerIndex]) {
+          correctAnswersCount++;
         }
       });
-      return { ...prevState, score: alignedAnswers };
+      return { ...prevState, score: correctAnswersCount };
     });
   }, []);
 
   const resetQuiz = useCallback(() => {
-    setState(initialState);
-  }, []);
-
-  const setLoading = useCallback((loading: boolean) => {
-    setState(prevState => ({ ...prevState, isLoading: loading }));
-  }, []);
+    startQuiz(); // 重置时直接调用 startQuiz 重新加载预定义题目
+  }, [startQuiz]);
 
   return (
     <QuizContext.Provider
@@ -142,7 +97,6 @@ export const QuizProvider = ({ children }: { children: ReactNode }) => {
         nextQuestion,
         calculateScore,
         resetQuiz,
-        setLoading,
       }}
     >
       {children}
