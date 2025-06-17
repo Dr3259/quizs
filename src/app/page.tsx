@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Brain, Users, Award, HeartHandshake, Baby } from 'lucide-react';
@@ -25,12 +26,7 @@ export default function HomePage() {
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
-                <Button variant="outline" size="lg" asChild className="border-primary text-primary hover:bg-primary/10 shadow-md transition-transform hover:scale-105">
-                  <Link href="/signup">
-                    注册加入
-                    <Users className="ml-2 h-5 w-5" />
-                  </Link>
-                </Button>
+                {/* Signup button is now hidden */}
               </div>
             </div>
             <Image

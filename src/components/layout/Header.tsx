@@ -1,9 +1,10 @@
+
 "use client";
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
-import { Home, LogIn, LogOut, UserCircle2, FileText } from "lucide-react"; // Changed FilePlus2 to FileText
+import { Home, LogOut, FileText } from "lucide-react"; // Removed UserCircle2, LogIn
 
 export default function Header() {
   const { user, loading, signOut } = useAuth();
@@ -36,16 +37,7 @@ export default function Header() {
             </>
           ) : (
             <>
-              <Button variant="ghost" size="sm" asChild className="text-primary-foreground hover:bg-primary-foreground/10">
-                <Link href="/login">
-                  <LogIn className="mr-1 h-4 w-4" /> 登录
-                </Link>
-              </Button>
-              <Button variant="secondary" size="sm" asChild className="bg-accent text-accent-foreground hover:bg-accent/80">
-                <Link href="/signup">
-                  <UserCircle2 className="mr-1 h-4 w-4" /> 注册
-                </Link>
-              </Button>
+              {/* Login and Signup buttons are now hidden */}
             </>
           )}
         </nav>
