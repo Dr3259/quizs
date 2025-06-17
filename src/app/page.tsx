@@ -7,7 +7,7 @@ import Image from 'next/image';
 export default function HomePage() {
   return (
     <div className="flex flex-col items-center justify-center text-center">
-      <section className="w-full py-16 md:py-24 lg:py-32 bg-gradient-to-br from-primary/5 to-background/30 rounded-xl shadow-lg">
+      <section className="w-full py-16 md:py-24 lg:py-32 bg-gradient-to-br from-primary/5 to-background/5 rounded-xl shadow-lg">
         <div className="container px-4 md:px-6">
           <div className="grid gap-10 lg:grid-cols-[1fr_450px] lg:gap-16 xl:grid-cols-[1fr_550px]">
             <div className="flex flex-col justify-center space-y-7 text-left">
@@ -20,9 +20,9 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="flex flex-col gap-3 min-[400px]:flex-row">
-                <Button 
-                  size="lg" 
-                  asChild 
+                <Button
+                  size="lg"
+                  asChild
                   className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-md transition-transform hover:scale-105 px-8 py-3.5"
                 >
                   <Link href="/quiz/take">
@@ -33,10 +33,10 @@ export default function HomePage() {
               </div>
             </div>
             <Image
-              src="https://placehold.co/600x450.png" 
+              src="https://placehold.co/600x450.png"
               data-ai-hint="wise parent"
-              width="600"
-              height="450"
+              width={600}
+              height={450}
               alt="主图 - 父母与孩子"
               className="mx-auto aspect-[4/3] overflow-hidden rounded-xl object-cover sm:w-full lg:order-last shadow-lg border border-border/30"
             />
