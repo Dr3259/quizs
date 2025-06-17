@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Award, FileQuestion, RotateCcw, Home, Loader2, Info, CheckCircle, AlertTriangle, XCircle } from "lucide-react"; 
-import SocialShareButtons from "./SocialShareButtons";
+// import SocialShareButtons from "./SocialShareButtons"; // Hidden for now
 import { Separator } from "@/components/ui/separator";
 
 export default function QuizResultsDisplay() {
@@ -139,7 +139,7 @@ export default function QuizResultsDisplay() {
         </CardContent>
       </Card>
       
-      <SocialShareButtons score={score} quizTopic={quizTitle} maxScore={maxPossibleScore} />
+      {/* <SocialShareButtons score={score} quizTopic={quizTitle} maxScore={maxPossibleScore} /> */}
 
       <Separator className="my-10" />
 
