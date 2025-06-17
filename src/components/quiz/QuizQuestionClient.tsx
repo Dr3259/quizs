@@ -1,6 +1,6 @@
 "use client";
 
-import type { QuizQuestion } from "@/context/QuizContext";
+import type { QuizQuestion, AnswerOption } from "@/context/QuizContext"; // AnswerOption 显式导入
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -12,8 +12,8 @@ interface QuizQuestionClientProps {
   question: QuizQuestion;
   questionNumber: number;
   totalQuestions: number;
-  selectedAnswer: string | undefined;
-  onAnswerSelect: (answer: string) => void;
+  selectedAnswer: string | undefined; // 存储的是答案文本
+  onAnswerSelect: (answerText: string) => void;
   onSubmitAnswer: () => void;
   isLastQuestion: boolean;
 }
@@ -35,7 +35,7 @@ export default function QuizQuestionClient({
 
   const handleRadioChange = (value: string) => {
     setCurrentSelection(value);
-    onAnswerSelect(value);
+    onAnswerSelect(value); // 传递答案文本
   };
 
   return (
@@ -48,16 +48,16 @@ export default function QuizQuestionClient({
       </CardHeader>
       <CardContent>
         <RadioGroup value={currentSelection} onValueChange={handleRadioChange} className="space-y-3">
-          {question.answers.map((answer, index) => (
+          {question.answers.map((answerOpt, index) => ( // answerOpt 是 AnswerOption 类型
             <Label
               key={index}
               htmlFor={`q${questionNumber}-ans${index}`}
               className={`flex items-center space-x-3 p-4 rounded-md border cursor-pointer transition-all duration-200 ease-in-out
-                ${currentSelection === answer ? 'bg-primary/20 border-primary ring-2 ring-primary' : 'bg-background hover:bg-muted/50'}
+                ${currentSelection === answerOpt.text ? 'bg-primary/20 border-primary ring-2 ring-primary' : 'bg-background hover:bg-muted/50'}
               `}
             >
-              <RadioGroupItem value={answer} id={`q${questionNumber}-ans${index}`} />
-              <span className="text-base text-foreground">{answer}</span>
+              <RadioGroupItem value={answerOpt.text} id={`q${questionNumber}-ans${index}`} />
+              <span className="text-base text-foreground">{answerOpt.text}</span>
             </Label>
           ))}
         </RadioGroup>

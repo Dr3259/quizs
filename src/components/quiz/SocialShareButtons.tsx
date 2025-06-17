@@ -6,17 +6,16 @@ import { useToast } from "@/hooks/use-toast";
 import { useState, useEffect } from 'react';
 
 interface SocialShareButtonsProps {
-  score: number; // Percentage score
-  totalQuestions: number; // This will be 100 (for percentage)
+  score: number; // User's total points
   quizTopic: string;
+  maxScore: number; // Maximum possible points for the quiz
 }
 
-export default function SocialShareButtons({ score, quizTopic }: SocialShareButtonsProps) {
+export default function SocialShareButtons({ score, quizTopic, maxScore }: SocialShareButtonsProps) {
   const { toast } = useToast();
   const [pageUrl, setPageUrl] = useState("");
 
   useEffect(() => {
-    // Ensure this runs only on the client
     if (typeof window !== "undefined") {
       setPageUrl(window.location.href);
     }
@@ -24,7 +23,7 @@ export default function SocialShareButtons({ score, quizTopic }: SocialShareButt
 
   if (!pageUrl) return null;
 
-  const shareText = `我在“${quizTopic}”中获得了 ${score}% 的分数！你也来测测看对人生大事的准备度吧！`;
+  const shareText = `我在“${quizTopic}”评测中获得了 ${score}分 (满分 ${maxScore}分)！你也来测测看对人生大事的准备度吧！`;
 
   const shareActions = [
     {
@@ -39,7 +38,6 @@ export default function SocialShareButtons({ score, quizTopic }: SocialShareButt
     },
   ];
 
-  // Conditionally add Web Share API button if available
   if (typeof navigator !== 'undefined' && navigator.share) {
     shareActions.push({
         name: "分享",
@@ -60,7 +58,7 @@ export default function SocialShareButtons({ score, quizTopic }: SocialShareButt
                 });
             }
         }
-    } as any); // Added 'as any' to satisfy TypeScript for conditional structure
+    } as any); 
   }
 
 

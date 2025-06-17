@@ -3,28 +3,36 @@
 
 import type { ReactNode } from "react";
 import { createContext, useContext, useState, useCallback } from "react";
-import { predefinedQuizQuestions, type PredefinedQuizQuestion, defaultQuizTitle } from "@/lib/predefined-quiz";
+import { predefinedQuizQuestions, type PredefinedQuizQuestion, type AnswerOption, defaultQuizTitle } from "@/lib/predefined-quiz";
 
-// 更新 QuizQuestion 类型以匹配预定义题目的结构
+// QuizQuestion 类型现在直接使用 PredefinedQuizQuestion
 export type QuizQuestion = PredefinedQuizQuestion;
 
 interface QuizState {
   quiz: QuizQuestion[] | null;
   currentQuestionIndex: number;
-  userAnswers: string[]; // 存储用户选择的答案字符串
-  score: number | null; // 代表答对的题目数量
+  userAnswers: string[]; // 存储用户选择的答案文本
+  score: number | null; // 代表累积的分数
   quizTitle: string | null;
+  maxPossibleScore: number; // 新增：存储最高可能得分
 }
 
 interface QuizContextType extends QuizState {
   startQuiz: () => void;
-  answerQuestion: (answer: string) => void;
-  nextQuestion: () => number; // 返回新的索引，如果结束则为 -1
+  answerQuestion: (answerText: string) => void;
+  nextQuestion: () => number; 
   calculateScore: () => void;
   resetQuiz: () => void;
 }
 
 const QuizContext = createContext<QuizContextType | undefined>(undefined);
+
+const calculateMaxScore = (questions: QuizQuestion[]): number => {
+  return questions.reduce((totalMax, question) => {
+    const maxPointsInQuestion = Math.max(...question.answers.map(ans => ans.points));
+    return totalMax + maxPointsInQuestion;
+  }, 0);
+};
 
 const initialState: QuizState = {
   quiz: null,
@@ -32,6 +40,7 @@ const initialState: QuizState = {
   userAnswers: [],
   score: null,
   quizTitle: null,
+  maxPossibleScore: 0,
 };
 
 export const QuizProvider = ({ children }: { children: ReactNode }) => {
@@ -39,21 +48,23 @@ export const QuizProvider = ({ children }: { children: ReactNode }) => {
 
   const startQuiz = useCallback(() => {
     const questions = predefinedQuizQuestions;
+    const maxScore = calculateMaxScore(questions);
     setState({
       ...initialState,
       quiz: questions,
       userAnswers: new Array(questions.length).fill(""),
-      quizTitle: defaultQuizTitle, // 使用预定义的标题
-      currentQuestionIndex: 0, // 确保从第一题开始
-      score: null, // 重置分数
+      quizTitle: defaultQuizTitle,
+      currentQuestionIndex: 0,
+      score: null,
+      maxPossibleScore: maxScore,
     });
   }, []);
 
-  const answerQuestion = useCallback((answer: string) => {
+  const answerQuestion = useCallback((answerText: string) => {
     setState((prevState) => {
       if (!prevState.quiz) return prevState;
       const newUserAnswers = [...prevState.userAnswers];
-      newUserAnswers[prevState.currentQuestionIndex] = answer;
+      newUserAnswers[prevState.currentQuestionIndex] = answerText;
       return { ...prevState, userAnswers: newUserAnswers };
     });
   }, []);
@@ -73,19 +84,20 @@ export const QuizProvider = ({ children }: { children: ReactNode }) => {
   const calculateScore = useCallback(() => {
     setState((prevState) => {
       if (!prevState.quiz) return prevState;
-      let correctAnswersCount = 0;
+      let currentTotalScore = 0;
       prevState.quiz.forEach((question, index) => {
-        const userAnswer = prevState.userAnswers[index];
-        if (userAnswer === question.answers[question.correctAnswerIndex]) {
-          correctAnswersCount++;
+        const userAnswerText = prevState.userAnswers[index];
+        const selectedAnswerObject = question.answers.find(ans => ans.text === userAnswerText);
+        if (selectedAnswerObject) {
+          currentTotalScore += selectedAnswerObject.points;
         }
       });
-      return { ...prevState, score: correctAnswersCount };
+      return { ...prevState, score: currentTotalScore };
     });
   }, []);
 
   const resetQuiz = useCallback(() => {
-    startQuiz(); // 重置时直接调用 startQuiz 重新加载预定义题目
+    startQuiz(); 
   }, [startQuiz]);
 
   return (
