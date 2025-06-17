@@ -13,7 +13,7 @@ export default function Header() {
     <header className="bg-primary/80 text-primary-foreground shadow-md backdrop-blur-md sticky top-0 z-50">
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <Link href="/" className="text-2xl font-bold font-headline hover:opacity-80 transition-opacity">
-          人生大事评测
+          父母合格证考试
         </Link>
         <nav className="flex items-center gap-3">
           <Button variant="ghost" size="sm" asChild className="text-primary-foreground hover:bg-primary-foreground/10">
@@ -23,7 +23,7 @@ export default function Header() {
           </Button>
           <Button variant="ghost" size="sm" asChild className="text-primary-foreground hover:bg-primary-foreground/10">
             <Link href="/quiz/take">
-              <FileText className="mr-1 h-4 w-4" /> 开始评测
+              <FileText className="mr-1 h-4 w-4" /> 开始考试
             </Link>
           </Button>
           {loading ? (

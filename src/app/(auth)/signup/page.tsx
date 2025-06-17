@@ -8,9 +8,9 @@ export default function SignupPage() {
     <div className="flex min-h-[calc(100vh-160px)] items-center justify-center py-12">
       <Card className="w-full max-w-md shadow-xl bg-card">
         <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-bold font-headline text-primary-foreground/90">加入人生大事评测</CardTitle>
+          <CardTitle className="text-3xl font-bold font-headline text-primary-foreground/90">创建您的账户</CardTitle>
           <CardDescription className="text-muted-foreground">
-            创建一个账户，开始您的深度思考与规划之旅。
+            创建一个账户，保存您的“父母合格证考试”记录并追踪进度。
           </CardDescription>
         </CardHeader>
         <CardContent>

@@ -34,7 +34,7 @@ export default function QuizDisplay() {
     return (
       <div className="flex flex-col items-center justify-center h-[calc(100vh-200px)] text-center p-8">
         <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
-        <p className="text-muted-foreground">正在加载评测题目...</p>
+        <p className="text-muted-foreground">正在加载考题...</p>
       </div>
     );
   }
@@ -68,12 +68,12 @@ export default function QuizDisplay() {
             <h1 className="text-3xl font-bold font-headline text-primary-foreground/90">{quizTitle}</h1>
         </div>
         <Button variant="outline" size="sm" onClick={handleReset} className="text-destructive-foreground border-destructive hover:bg-destructive/10 hover:text-destructive">
-          <RotateCcw className="mr-2 h-4 w-4" /> 重置评测
+          <RotateCcw className="mr-2 h-4 w-4" /> 重置考试
         </Button>
       </div>
 
       <div className="space-y-2">
-        <Progress value={progressPercentage} aria-label={`评测进度: ${Math.round(progressPercentage)}%`} className="w-full h-3 [&>div]:bg-primary transition-all duration-300"/>
+        <Progress value={progressPercentage} aria-label={`考试进度: ${Math.round(progressPercentage)}%`} className="w-full h-3 [&>div]:bg-primary transition-all duration-300"/>
         <p className="text-sm text-right text-muted-foreground">第 {currentQuestionIndex + 1} / {totalQuestions} 题</p>
       </div>
 

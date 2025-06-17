@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -23,7 +24,7 @@ export default function SocialShareButtons({ score, quizTopic, maxScore }: Socia
 
   if (!pageUrl) return null;
 
-  const shareText = `我在“${quizTopic}”评测中获得了 ${score}分 (满分 ${maxScore}分)！你也来测测看对人生大事的准备度吧！`;
+  const shareText = `我在“${quizTopic}”中获得了 ${score}分 (满分 ${maxScore}分)！你也来测测自己是否是合格的父母吧！`;
 
   const shareActions = [
     {
@@ -45,7 +46,7 @@ export default function SocialShareButtons({ score, quizTopic, maxScore }: Socia
         action: async () => {
             try {
                 await navigator.share({
-                    title: `我的人生大事评测结果！`,
+                    title: `我的${quizTopic}结果！`,
                     text: shareText,
                     url: pageUrl,
                 });
@@ -64,7 +65,7 @@ export default function SocialShareButtons({ score, quizTopic, maxScore }: Socia
 
   return (
     <div className="mt-8">
-      <h3 className="text-lg font-semibold mb-3 text-center text-foreground/80">分享您的评测结果！</h3>
+      <h3 className="text-lg font-semibold mb-3 text-center text-foreground/80">分享您的考试结果！</h3>
       <div className="flex justify-center items-center gap-3 flex-wrap">
         {shareActions.map((action) => (
           <Button

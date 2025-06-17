@@ -1,4 +1,4 @@
-# Firebase Studio (人生大事评测)
+# Firebase Studio (父母合格证考试)
 
 这是一个在 Firebase Studio 中使用的 NextJS 入门项目。
 
@@ -6,14 +6,16 @@
 
 ## 应用简介
 
-人生大事评测是一个通过 AI 生成的深度问答，帮助用户审视自身对婚姻、生育及为人父母等人生重要阶段的准备度和成熟度的应用。
+父母合格证考试是一个通过一系列深度问答，帮助用户评估自身是否准备好成为合格父母的应用。
 
 ### 主要功能
 
-*   **AI 深度问答生成**：根据用户选择的主题和人生阶段，AI 自动生成相关的思考性问答题目和解析。
-*   **个性化体验**：为处于不同人生阶段或关系状态的用户提供有针对性的内容。
-*   **用户账户系统**：支持用户注册登录，保存问答记录和偏好（部分功能规划中）。
+*   **预定义深度问答**：提供一套固定的、精心设计的思考性题目。
+*   **直接答题模式**：用户无需配置，直接开始答题。
+*   **计分与反馈**：根据用户答案计算得分，并提供每道题的解析。
+*   **用户账户系统**：支持用户注册登录，保存问答记录和偏好（目前已隐藏入口）。
 *   **进度追踪与回顾**：记录用户选择，提供问答回顾和参考解析，帮助用户进行自我评估和反思。
+
 
 ### 技术栈
 
@@ -22,7 +24,7 @@
 *   TypeScript
 *   Tailwind CSS
 *   ShadCN UI
-*   Genkit (用于 AI 功能)
+*   Genkit (目前未使用AI动态生成，而是预定义题目)
 *   Firebase (用于认证)
 
 ## 快速开始
@@ -50,15 +52,6 @@ yarn dev
 
 应用将在 `http://localhost:9002` (或您配置的其他端口) 启动。
 
-### Genkit 开发流程 (可选)
-
-如果您需要修改或开发 AI 相关功能 (Genkit flows):
-
-```bash
-npm run genkit:dev
-# 或者，带文件监听：
-npm run genkit:watch
-```
 
 ### 构建生产版本
 
@@ -69,12 +62,11 @@ npm run start
 
 ## 项目结构 (src 目录)
 
-*   `ai/`：包含所有 Genkit AI 相关逻辑。
-    *   `flows/`：定义具体的 AI 流程 (例如问答生成)。
+*   `ai/`：包含所有 Genkit AI 相关逻辑 (目前主要用于类型定义参考)。
+    *   `flows/`：定义具体的 AI 流程 (如 `generate-quiz.ts`，现主要为结构参考)。
     *   `genkit.ts`：Genkit 初始化和配置。
 *   `app/`：Next.js App Router 页面和布局。
     *   `(auth)/`：认证相关页面 (登录、注册)。
-    *   `generate-quiz/`：问答生成页面。
     *   `quiz/`：进行问答和查看结果的页面。
     *   `layout.tsx`：根布局。
     *   `page.tsx`：首页。
@@ -86,11 +78,12 @@ npm run start
     *   `ui/`：ShadCN UI 基础组件。
 *   `context/`：React Context API 实现。
     *   `AuthContext.tsx`：用户认证状态管理。
-    *   `QuizContext.tsx`：问答状态管理。
+    *   `QuizContext.tsx`：问答状态管理 (使用预定义题目)。
 *   `hooks/`：自定义 React Hooks。
 *   `lib/`：通用库和工具函数。
     *   `firebase.ts`：Firebase 初始化和配置。
     *   `utils.ts`：通用工具函数。
+    *   `predefined-quiz.ts`：存储预定义的测试题目。
 
 ## 环境变量
 

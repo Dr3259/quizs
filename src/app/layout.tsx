@@ -6,8 +6,8 @@ import Header from '@/components/layout/Header';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: '人生大事评测',
-  description: '通过专业的问答，助您深入思考婚姻、生育及为人父母的准备度。',
+  title: '父母合格证考试',
+  description: '通过专业的测试，评估您是否已准备好成为合格的父母。',
 };
 
 export default function RootLayout({

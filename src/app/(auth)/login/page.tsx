@@ -8,9 +8,9 @@ export default function LoginPage() {
     <div className="flex min-h-[calc(100vh-160px)] items-center justify-center py-12">
       <Card className="w-full max-w-md shadow-xl bg-card">
         <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-bold font-headline text-primary-foreground/90">欢迎回来！</CardTitle>
+          <CardTitle className="text-3xl font-bold font-headline text-primary-foreground/90">登录您的账户</CardTitle>
           <CardDescription className="text-muted-foreground">
-            登录以继续您的人生大事评测之旅。
+            登录以查看您过往的“父母合格证考试”记录。
           </CardDescription>
         </CardHeader>
         <CardContent>

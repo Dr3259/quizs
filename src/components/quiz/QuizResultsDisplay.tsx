@@ -29,7 +29,7 @@ export default function QuizResultsDisplay() {
     return (
          <div className="flex flex-col items-center justify-center h-[calc(100vh-200px)] text-center p-8">
             <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
-            <p className="text-muted-foreground">正在加载评测结果...</p>
+            <p className="text-muted-foreground">正在加载考试结果...</p>
       </div>
     );
   }
@@ -39,11 +39,11 @@ export default function QuizResultsDisplay() {
   const percentageScore = maxPossibleScore > 0 ? Math.round((score / maxPossibleScore) * 100) : 0;
   
   let feedbackMessage = "";
-  if (percentageScore >= 85) feedbackMessage = "非常出色！您对人生大事的思考已相当成熟和深入。";
-  else if (percentageScore >= 70) feedbackMessage = "表现优异！您展现了许多积极且负责任的思考。";
-  else if (percentageScore >= 50) feedbackMessage = "做得不错。您已具备一定的认知，继续深入思考将更有助益。";
-  else if (percentageScore >= 30) feedbackMessage = "这是一个很好的反思起点，部分方面尚有提升空间。";
-  else feedbackMessage = "人生大事需要审慎规划，建议您投入更多时间深入思考相关议题。";
+  if (percentageScore >= 85) feedbackMessage = "非常出色！您已具备成为优秀父母的卓越潜质。";
+  else if (percentageScore >= 70) feedbackMessage = "表现优异！您在为人父母方面展现了许多积极素质。";
+  else if (percentageScore >= 50) feedbackMessage = "做得不错。您已具备基本认知，继续努力将成为更合格的父母。";
+  else if (percentageScore >= 30) feedbackMessage = "这是一个反思的起点，在成为合格父母的路上仍有提升空间。";
+  else feedbackMessage = "成为合格父母需要充分准备，建议您投入更多时间学习和思考相关议题。";
   
   const handlePlayAgain = () => {
     resetQuiz(); 
@@ -60,7 +60,7 @@ export default function QuizResultsDisplay() {
       <Card className="shadow-xl bg-card text-center overflow-hidden">
         <CardHeader className="bg-primary/10 pb-8">
           <CardTitle className="text-4xl font-bold font-headline text-primary flex items-center justify-center">
-            <Award className="mr-3 h-10 w-10" /> 评测结果
+            <Award className="mr-3 h-10 w-10" /> 考试结果
           </CardTitle>
           <CardDescription className="text-lg text-muted-foreground mt-1">
             {quizTitle}
@@ -79,7 +79,7 @@ export default function QuizResultsDisplay() {
         <CardHeader>
           <CardTitle className="text-2xl font-headline text-card-foreground flex items-center">
             <FileQuestion className="mr-2 h-6 w-6 text-primary" />
-            问答回顾与解析
+            答题回顾与解析
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -122,7 +122,7 @@ export default function QuizResultsDisplay() {
 
       <div className="flex flex-col sm:flex-row justify-center gap-4 mt-8">
         <Button size="lg" onClick={handlePlayAgain} className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-md">
-          <RotateCcw className="mr-2 h-5 w-5" /> 再测一次
+          <RotateCcw className="mr-2 h-5 w-5" /> 再考一次
         </Button>
         <Button size="lg" variant="outline" onClick={handleGoHome} className="border-primary text-primary hover:bg-primary/10 shadow-md">
           <Home className="mr-2 h-5 w-5" /> 返回首页
