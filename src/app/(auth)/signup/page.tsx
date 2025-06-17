@@ -8,18 +8,18 @@ export default function SignupPage() {
     <div className="flex min-h-[calc(100vh-160px)] items-center justify-center py-12">
       <Card className="w-full max-w-md shadow-xl bg-card">
         <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-bold font-headline text-primary-foreground/90">Join ParentPro Quiz</CardTitle>
+          <CardTitle className="text-3xl font-bold font-headline text-primary-foreground/90">加入亲子专家问答</CardTitle>
           <CardDescription className="text-muted-foreground">
-            Create an account to start your parenting quiz journey.
+            创建一个账户，开始您的育儿问答之旅。
           </CardDescription>
         </CardHeader>
         <CardContent>
           <SignupForm />
           <p className="mt-6 text-center text-sm text-muted-foreground">
-            Already have an account?{" "}
+            已经有账户了？{" "}
             <Button variant="link" asChild className="p-0 text-primary hover:text-primary/80">
               <Link href="/login">
-                Log in
+                登录
               </Link>
             </Button>
           </p>

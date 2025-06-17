@@ -9,10 +9,10 @@ export default function GenerateQuizPage() {
         <CardHeader className="text-center">
           <CardTitle className="text-4xl font-bold font-headline text-primary-foreground/90 flex items-center justify-center">
             <Lightbulb className="mr-3 h-10 w-10 text-primary" />
-            Create Your Parenting Quiz
+            创建您的育儿问答
           </CardTitle>
           <CardDescription className="text-muted-foreground text-lg mt-2">
-            Tell our AI what you'd like to learn about, and we'll craft a personalized quiz for you!
+            告诉我们的 AI 您想了解什么，我们将为您量身定制个性化的问答！
           </CardDescription>
         </CardHeader>
         <CardContent>

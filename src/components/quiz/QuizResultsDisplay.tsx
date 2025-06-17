@@ -16,8 +16,6 @@ export default function QuizResultsDisplay() {
 
   useEffect(() => {
     if (!quiz || score === null || !quizSettings) {
-      // If quiz data is missing, redirect to generate page.
-      // This can happen if user directly navigates to /results or refreshes.
       router.replace("/generate-quiz");
     }
   }, [quiz, score, router, quizSettings]);
@@ -27,14 +25,14 @@ export default function QuizResultsDisplay() {
          <div className="flex flex-col items-center justify-center h-full text-center p-8">
             <Card className="w-full max-w-md shadow-lg">
                 <CardHeader>
-                    <CardTitle className="text-2xl font-headline">No Results Found</CardTitle>
+                    <CardTitle className="text-2xl font-headline">未找到结果</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <CardDescription className="mb-4">
-                    Quiz results are not available. Please complete a quiz first.
+                    问答结果不可用。请先完成一个问答。
                     </CardDescription>
                     <Button onClick={() => router.push('/generate-quiz')}>
-                    Create a Quiz
+                    创建问答
                     </Button>
                 </CardContent>
             </Card>
@@ -44,10 +42,10 @@ export default function QuizResultsDisplay() {
 
   const percentageScore = Math.round((score / quiz.length) * 100);
   let feedbackMessage = "";
-  if (percentageScore >= 80) feedbackMessage = "Excellent work, ParentPro!";
-  else if (percentageScore >= 60) feedbackMessage = "Great job! Keep learning!";
-  else if (percentageScore >= 40) feedbackMessage = "Good effort! There's room to grow.";
-  else feedbackMessage = "Keep practicing! Every bit of knowledge helps.";
+  if (percentageScore >= 80) feedbackMessage = "太棒了，育儿专家！";
+  else if (percentageScore >= 60) feedbackMessage = "做得不错！继续学习！";
+  else if (percentageScore >= 40) feedbackMessage = "继续努力！还有进步空间。";
+  else feedbackMessage = "继续练习！点滴知识积累都有帮助。";
 
   const handlePlayAgain = () => {
     resetQuiz();
@@ -63,16 +61,16 @@ export default function QuizResultsDisplay() {
     <div className="container mx-auto max-w-3xl py-8 space-y-8">
       <Card className="shadow-xl bg-card text-center overflow-hidden">
         <CardHeader className="bg-primary/10 pb-8">
-          <CardTitle className="text-4xl font-bold font-headline text-primary">Quiz Results</CardTitle>
+          <CardTitle className="text-4xl font-bold font-headline text-primary">问答结果</CardTitle>
           <CardDescription className="text-lg text-muted-foreground mt-1">
-            Topic: {quizSettings.topic} for {quizSettings.ageRange}
+            主题: {quizSettings.topic} (适用于 {quizSettings.ageRange})
           </CardDescription>
         </CardHeader>
         <CardContent className="p-6 -mt-10">
             <div className="mx-auto bg-background p-6 rounded-full shadow-lg inline-block border-4 border-primary">
                  <p className="text-5xl font-bold text-primary">{percentageScore}%</p>
             </div>
-            <p className="text-2xl font-semibold mt-4 text-foreground/90">You scored {score} out of {quiz.length}!</p>
+            <p className="text-2xl font-semibold mt-4 text-foreground/90">您答对了 {quiz.length} 题中的 {score} 题！</p>
             <p className="text-xl text-accent-foreground/80 mt-2">{feedbackMessage}</p>
         </CardContent>
       </Card>
@@ -81,7 +79,7 @@ export default function QuizResultsDisplay() {
         <CardHeader>
           <CardTitle className="text-2xl font-headline text-card-foreground flex items-center">
             <FileQuestion className="mr-2 h-6 w-6 text-primary" />
-            Detailed Answers
+            答案详情
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -98,21 +96,21 @@ export default function QuizResultsDisplay() {
                       ) : (
                         <XCircle className="h-5 w-5 text-red-500 mr-3 shrink-0" />
                       )}
-                      <span className="flex-grow font-medium text-card-foreground">Question {index + 1}: {q.question}</span>
+                      <span className="flex-grow font-medium text-card-foreground">问题 {index + 1}: {q.question}</span>
                     </div>
                   </AccordionTrigger>
                   <AccordionContent className="pt-2 pb-4 px-2 space-y-2 bg-muted/20 rounded-b-md">
                     <p className="text-sm">
-                      <span className="font-semibold text-muted-foreground">Your answer: </span> 
-                      <span className={isCorrect ? 'text-green-600' : 'text-red-600'}>{userAnswer || "Not answered"}</span>
+                      <span className="font-semibold text-muted-foreground">您的答案: </span> 
+                      <span className={isCorrect ? 'text-green-600' : 'text-red-600'}>{userAnswer || "未作答"}</span>
                     </p>
                     {!isCorrect && (
                       <p className="text-sm">
-                        <span className="font-semibold text-muted-foreground">Correct answer: </span> 
+                        <span className="font-semibold text-muted-foreground">正确答案: </span> 
                         <span className="text-green-600">{q.correctAnswer}</span>
                       </p>
                     )}
-                    <p className="text-sm font-semibold text-muted-foreground">Options:</p>
+                    <p className="text-sm font-semibold text-muted-foreground">选项:</p>
                     <ul className="list-disc list-inside pl-4 text-sm space-y-1">
                         {q.answers.map((ans, ansIdx) => (
                             <li key={ansIdx} className={`${ans === q.correctAnswer ? 'text-green-600 font-medium' : 'text-muted-foreground' } ${ans === userAnswer && ans !== q.correctAnswer ? 'line-through' : ''}`}>
@@ -134,10 +132,10 @@ export default function QuizResultsDisplay() {
 
       <div className="flex flex-col sm:flex-row justify-center gap-4 mt-8">
         <Button size="lg" onClick={handlePlayAgain} className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-md">
-          <RotateCcw className="mr-2 h-5 w-5" /> Play Another Quiz
+          <RotateCcw className="mr-2 h-5 w-5" /> 再来一次
         </Button>
         <Button size="lg" variant="outline" onClick={handleGoHome} className="border-primary text-primary hover:bg-primary/10 shadow-md">
-          <Home className="mr-2 h-5 w-5" /> Back to Home
+          <Home className="mr-2 h-5 w-5" /> 返回首页
         </Button>
       </div>
     </div>

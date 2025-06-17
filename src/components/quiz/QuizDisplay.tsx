@@ -33,14 +33,14 @@ export default function QuizDisplay() {
       <div className="flex flex-col items-center justify-center h-full text-center p-8">
         <Card className="w-full max-w-md shadow-lg">
             <CardHeader>
-                <CardTitle className="text-2xl font-headline">No Quiz Loaded</CardTitle>
+                <CardTitle className="text-2xl font-headline">未加载问答</CardTitle>
             </CardHeader>
             <CardContent>
                 <CardDescription className="mb-4">
-                It seems there's no quiz ready. Please generate one first.
+                似乎没有准备好的问答，请先创建一个。
                 </CardDescription>
                 <Button onClick={() => router.push('/generate-quiz')}>
-                Create a Quiz
+                创建问答
                 </Button>
             </CardContent>
         </Card>
@@ -75,16 +75,16 @@ export default function QuizDisplay() {
       <div className="flex justify-between items-center">
         <div>
             <h1 className="text-3xl font-bold font-headline text-primary-foreground/90">{quizSettings.topic}</h1>
-            <p className="text-muted-foreground">Age Range: {quizSettings.ageRange}</p>
+            <p className="text-muted-foreground">年龄段: {quizSettings.ageRange}</p>
         </div>
         <Button variant="outline" size="sm" onClick={handleResetQuiz} className="text-destructive-foreground border-destructive hover:bg-destructive/10 hover:text-destructive">
-          <RotateCcw className="mr-2 h-4 w-4" /> Reset Quiz
+          <RotateCcw className="mr-2 h-4 w-4" /> 重置问答
         </Button>
       </div>
 
       <div className="space-y-2">
-        <Progress value={progressPercentage} aria-label={`Quiz progress: ${Math.round(progressPercentage)}%`} className="w-full h-3 [&>div]:bg-primary transition-all duration-300"/>
-        <p className="text-sm text-right text-muted-foreground">{currentQuestionIndex + 1} of {totalQuestions} questions</p>
+        <Progress value={progressPercentage} aria-label={`问答进度: ${Math.round(progressPercentage)}%`} className="w-full h-3 [&>div]:bg-primary transition-all duration-300"/>
+        <p className="text-sm text-right text-muted-foreground">第 {currentQuestionIndex + 1} / {totalQuestions} 题</p>
       </div>
 
       <QuizQuestionClient

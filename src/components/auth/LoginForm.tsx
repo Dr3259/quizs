@@ -21,8 +21,8 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2, LogInIcon } from "lucide-react";
 
 const loginSchema = z.object({
-  email: z.string().email({ message: "Invalid email address." }),
-  password: z.string().min(1, { message: "Password is required." }),
+  email: z.string().email({ message: "无效的邮箱地址。" }),
+  password: z.string().min(1, { message: "密码不能为空。" }),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -45,16 +45,16 @@ export default function LoginForm() {
     try {
       await signInWithEmailAndPassword(auth, values.email, values.password);
       toast({
-        title: "Login Successful!",
-        description: "Welcome back to ParentPro Quiz!",
+        title: "登录成功！",
+        description: "欢迎回到亲子专家问答！",
       });
       router.push("/");
     } catch (error: any) {
-      console.error("Login error:", error);
+      console.error("登录错误:", error);
       toast({
         variant: "destructive",
-        title: "Login Failed",
-        description: error.message || "Invalid email or password. Please try again.",
+        title: "登录失败",
+        description: error.message || "邮箱或密码无效，请重试。",
       });
     } finally {
       setLoading(false);
@@ -69,7 +69,7 @@ export default function LoginForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>邮箱</FormLabel>
               <FormControl>
                 <Input type="email" placeholder="you@example.com" {...field} />
               </FormControl>
@@ -82,7 +82,7 @@ export default function LoginForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>密码</FormLabel>
               <FormControl>
                 <Input type="password" placeholder="••••••••" {...field} />
               </FormControl>
@@ -96,7 +96,7 @@ export default function LoginForm() {
           ) : (
             <LogInIcon className="mr-2 h-4 w-4" />
           )}
-          Log In
+          登录
         </Button>
       </form>
     </Form>

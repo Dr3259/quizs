@@ -42,7 +42,7 @@ export default function QuizQuestionClient({
     <Card className="w-full shadow-lg bg-card transition-all duration-500 ease-in-out transform hover:scale-[1.01]">
       <CardHeader>
         <CardDescription className="text-muted-foreground">
-          Question {questionNumber} of {totalQuestions}
+          第 {questionNumber} / {totalQuestions} 题
         </CardDescription>
         <CardTitle className="text-2xl font-headline text-card-foreground">{question.question}</CardTitle>
       </CardHeader>
@@ -65,9 +65,9 @@ export default function QuizQuestionClient({
           onClick={onSubmitAnswer}
           className="mt-8 w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 text-lg py-3 px-6 shadow-md"
           disabled={!currentSelection}
-          aria-label={isLastQuestion ? "Finish Quiz" : "Next Question"}
+          aria-label={isLastQuestion ? "完成问答" : "下一题"}
         >
-          {isLastQuestion ? "Finish Quiz" : "Next Question"}
+          {isLastQuestion ? "完成问答" : "下一题"}
           {isLastQuestion ? <Check className="ml-2 h-5 w-5" /> : <ArrowRight className="ml-2 h-5 w-5" />}
         </Button>
       </CardContent>

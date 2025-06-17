@@ -21,9 +21,9 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2, UserPlus } from "lucide-react";
 
 const signupSchema = z.object({
-  displayName: z.string().min(2, { message: "Display name must be at least 2 characters." }),
-  email: z.string().email({ message: "Invalid email address." }),
-  password: z.string().min(6, { message: "Password must be at least 6 characters." }),
+  displayName: z.string().min(2, { message: "显示名称至少需要2个字符。" }),
+  email: z.string().email({ message: "无效的邮箱地址。" }),
+  password: z.string().min(6, { message: "密码至少需要6个字符。" }),
 });
 
 type SignupFormValues = z.infer<typeof signupSchema>;
@@ -52,16 +52,16 @@ export default function SignupForm() {
         });
       }
       toast({
-        title: "Account Created!",
-        description: "Welcome to ParentPro Quiz!",
+        title: "账户创建成功！",
+        description: "欢迎来到亲子专家问答！",
       });
       router.push("/");
     } catch (error: any) {
-      console.error("Signup error:", error);
+      console.error("注册错误:", error);
       toast({
         variant: "destructive",
-        title: "Signup Failed",
-        description: error.message || "An unexpected error occurred. Please try again.",
+        title: "注册失败",
+        description: error.message || "发生未知错误，请重试。",
       });
     } finally {
       setLoading(false);
@@ -76,9 +76,9 @@ export default function SignupForm() {
           name="displayName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Display Name</FormLabel>
+              <FormLabel>显示名称</FormLabel>
               <FormControl>
-                <Input placeholder="Your Name" {...field} />
+                <Input placeholder="您的姓名" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -89,7 +89,7 @@ export default function SignupForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>邮箱</FormLabel>
               <FormControl>
                 <Input type="email" placeholder="you@example.com" {...field} />
               </FormControl>
@@ -102,7 +102,7 @@ export default function SignupForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>密码</FormLabel>
               <FormControl>
                 <Input type="password" placeholder="••••••••" {...field} />
               </FormControl>
@@ -116,7 +116,7 @@ export default function SignupForm() {
           ) : (
             <UserPlus className="mr-2 h-4 w-4" />
           )}
-          Sign Up
+          注册
         </Button>
       </form>
     </Form>
