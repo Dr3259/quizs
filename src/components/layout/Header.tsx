@@ -4,13 +4,13 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
-import { Home, LogOut, FileText, Settings } from "lucide-react"; // Removed UserCircle2, LogIn
+import { Home, LogOut, FileText } from "lucide-react";
 
 export default function Header() {
   const { user, loading, signOut } = useAuth();
 
   return (
-    <header className="bg-background/80 text-foreground shadow-md backdrop-blur-md sticky top-0 z-50 border-b border-border/60">
+    <header className="bg-background/90 text-foreground shadow-sm backdrop-blur-md sticky top-0 z-50 border-b border-border/70">
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         <Link href="/" className="text-2xl font-bold font-headline hover:opacity-80 transition-opacity text-primary">
           父母合格证考试
@@ -26,12 +26,8 @@ export default function Header() {
               <FileText className="mr-1 h-4 w-4" /> <span className="hidden sm:inline">开始考试</span>
             </Link>
           </Button>
-          {/* Settings icon as placeholder, actual functionality can be added later */}
-          {/* <Button variant="ghost" size="icon" className="text-foreground hover:bg-accent/80 hover:text-accent-foreground">
-            <Settings className="h-5 w-5" />
-          </Button> */}
           {loading ? (
-            <div className="h-8 w-20 animate-pulse bg-muted rounded-md"></div>
+            <div className="h-8 w-20 animate-pulse bg-muted/70 rounded-md"></div>
           ) : user ? (
             <>
               <span className="text-sm hidden md:inline text-muted-foreground">你好, {user.displayName || user.email?.split('@')[0]}</span>
@@ -41,7 +37,7 @@ export default function Header() {
             </>
           ) : (
             <>
-              {/* Login and Signup buttons are now hidden */}
+              {/* Login and Signup buttons are hidden */}
             </>
           )}
         </nav>

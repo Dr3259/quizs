@@ -8,95 +8,94 @@ body {
 
 @layer base {
   :root {
-    --background: 40 50% 97%; /* Very light, warm off-white/cream */
-    --foreground: 35 30% 25%; /* Dark warm brown */
+    --background: 220 20% 98%; /* 非常浅的、偏冷的灰白色 */
+    --foreground: 220 15% 25%; /* 深沉、略带冷调的灰色，接近黑色 */
 
-    --card: 40 60% 98.5%; /* Slightly warmer/brighter than background */
-    --card-foreground: 35 30% 25%;
+    --card: 220 25% 99%; /* 比背景更亮一些的冷调白 */
+    --card-foreground: 220 15% 25%;
 
-    --popover: 40 60% 98.5%;
-    --popover-foreground: 35 30% 25%;
+    --popover: 220 25% 99%;
+    --popover-foreground: 220 15% 25%;
 
-    --primary: 45 85% 60%; /* Bright Gold */
-    --primary-foreground: 35 40% 20%; /* Dark Brown for text on gold */
+    --primary: 45 60% 58%; /* 柔和、略微不饱和的金色 */
+    --primary-foreground: 35 40% 15%; /* 深棕色，用于金色背景上的文字 */
 
-    --secondary: 40 70% 80%; /* Lighter Gold/Pale Yellow */
-    --secondary-foreground: 35 30% 25%;
+    --secondary: 40 50% 88%; /* 浅米色或非常浅的暖灰色 */
+    --secondary-foreground: 35 25% 35%;
 
-    --muted: 40 40% 93%; /* Light warm beige */
-    --muted-foreground: 35 25% 50%; /* Soft warm gray for muted text */
+    --muted: 220 20% 93%; /* 稍深的冷调浅灰色 */
+    --muted-foreground: 220 15% 50%; /* 柔和的冷调灰色文字 */
 
-    --accent: 30 75% 55%; /* Richer, slightly orange-gold/Bronze */
-    --accent-foreground: 40 50% 97%; /* Light cream for text on accent */
+    --accent: 30 50% 65%; /* 柔和的暖色调，如浅珊瑚色或淡琥珀色 */
+    --accent-foreground: 35 30% 15%; /* 深色文字用于强调色背景 */
     
-    --destructive: 0 70% 55%; /* Keep a clear destructive red */
+    --destructive: 0 65% 55%; /* 保持清晰的红色，但可以略微降低饱和度 */
     --destructive-foreground: 0 0% 98%;
 
-    --border: 40 50% 88%; /* Soft warm beige border */
-    --input: 40 50% 94%; /* Light beige for input backgrounds */
-    --ring: 45 85% 55%; /* Slightly darker/more saturated gold for rings */
+    --border: 220 20% 90%; /* 冷调浅灰色边框 */
+    --input: 220 20% 96%; /* 输入框背景，比主背景略深或略浅 */
+    --ring: 45 60% 55%; /* 环绕颜色，使用主色调的稍暗版本 */
 
-    --chart-1: 45 70% 50%;
-    --chart-2: 35 60% 50%;
-    --chart-3: 25 50% 50%;
-    --chart-4: 40 80% 60%;
-    --chart-5: 50 75% 55%;
-    --radius: 0.5rem;
+    --chart-1: 45 55% 50%;
+    --chart-2: 35 50% 50%;
+    --chart-3: 25 45% 50%;
+    --chart-4: 40 60% 60%;
+    --chart-5: 50 55% 55%;
+    --radius: 0.5rem; /* 可以考虑略微减小，如 0.375rem (6px) 或保持，看整体风格 */
 
-    /* Sidebar specific colors adjusted to match the theme */
-    --sidebar-background: 35 40% 96%; 
-    --sidebar-foreground: 35 30% 30%;
-    --sidebar-primary: 45 85% 60%;
-    --sidebar-primary-foreground: 35 40% 20%;
-    --sidebar-accent: 30 75% 58%;
-    --sidebar-accent-foreground: 40 50% 97%;
-    --sidebar-border: 40 50% 88%;
-    --sidebar-ring: 45 85% 55%;
+    --sidebar-background: 220 18% 97%; 
+    --sidebar-foreground: 220 15% 30%;
+    --sidebar-primary: 45 60% 58%;
+    --sidebar-primary-foreground: 35 40% 15%;
+    --sidebar-accent: 30 50% 65%;
+    --sidebar-accent-foreground: 35 30% 15%;
+    --sidebar-border: 220 20% 88%;
+    --sidebar-ring: 45 60% 55%;
   }
 
   .dark {
-    --background: 35 15% 15%; /* Dark warm brown/grey */
-    --foreground: 40 30% 88%; /* Light warm grey */
+    --background: 220 15% 12%; /* 深冷灰 */
+    --foreground: 220 20% 88%; /* 浅冷灰 */
 
-    --card: 35 15% 18%;
-    --card-foreground: 40 30% 88%;
+    --card: 220 15% 16%; /* 比背景稍亮的深冷灰 */
+    --card-foreground: 220 20% 88%;
 
-    --popover: 35 15% 18%;
-    --popover-foreground: 40 30% 88%;
+    --popover: 220 15% 16%;
+    --popover-foreground: 220 20% 88%;
 
-    --primary: 45 75% 65%; /* Gold, slightly brighter for dark mode */
-    --primary-foreground: 35 30% 15%; 
+    --primary: 45 55% 68%; /* 暗模式下略亮的柔和金色 */
+    --primary-foreground: 35 30% 12%; 
 
-    --secondary: 40 60% 50%; 
-    --secondary-foreground: 40 30% 90%;
+    --secondary: 220 15% 35%; /* 暗模式下的次要颜色，深灰色 */
+    --secondary-foreground: 220 20% 90%;
 
-    --muted: 35 15% 25%;
-    --muted-foreground: 40 30% 70%;
+    --muted: 220 15% 22%; /* 暗模式下的柔和色，更深的灰色 */
+    --muted-foreground: 220 20% 70%;
 
-    --accent: 30 65% 60%; /* Bronze/Orange-gold accent for dark mode */
-    --accent-foreground: 35 20% 95%;
+    --accent: 30 50% 70%; /* 暗模式下的强调色，略亮 */
+    --accent-foreground: 35 25% 10%;
     
     --destructive: 0 60% 50%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 35 15% 30%;
-    --input: 35 15% 28%;
-    --ring: 45 75% 60%;
+    --border: 220 15% 25%; /* 暗模式边框 */
+    --input: 220 15% 20%; /* 暗模式输入框 */
+    --ring: 45 55% 65%;
     
-    --chart-1: 45 70% 60%;
-    --chart-2: 35 60% 60%;
-    --chart-3: 25 50% 60%;
-    --chart-4: 40 80% 70%;
-    --chart-5: 50 75% 65%;
+    --chart-1: 45 50% 60%;
+    --chart-2: 35 45% 60%;
+    --chart-3: 25 40% 60%;
+    --chart-4: 40 55% 70%;
+    --chart-5: 50 50% 65%;
     
-    --sidebar-background: 35 15% 12%;
-    --sidebar-foreground: 40 30% 85%;
-    --sidebar-primary: 45 75% 65%;
-    --sidebar-primary-foreground: 35 30% 15%;
-    --sidebar-accent: 30 65% 60%;
-    --sidebar-accent-foreground: 35 20% 95%;
-    --sidebar-border: 35 15% 25%;
-    --sidebar-ring: 45 75% 60%;
+    --sidebar-background: 220 15% 10%;
+    --sidebar-foreground: 220 20% 85%;
+    --sidebar-primary: 45 55% 68%;
+    --sidebar-primary-foreground: 35 30% 12%;
+    --sidebar-accent: 30 50% 70%;
+    --sidebar-accent-foreground: 35 25% 10%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 45 55% 65%;
   }
 }
 
