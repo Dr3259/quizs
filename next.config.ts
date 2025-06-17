@@ -11,12 +11,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'placehold.co',
-        port: '',
-        pathname: '/**',
-      },
+      // Removed placehold.co as we are using a local static image for the hero.
+      // If you use other images from placehold.co elsewhere, you might want to keep it.
     ],
   },
 };

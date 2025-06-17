@@ -33,12 +33,12 @@ export default function HomePage() {
               </div>
             </div>
             <Image
-              src="https://placehold.co/600x450.png"
-              data-ai-hint="wise parent"
+              src="/hero-image.png" 
               width={600}
               height={450}
-              alt="主图 - 父母与孩子"
+              alt="主图 - 父母与孩子思考未来"
               className="mx-auto aspect-[4/3] overflow-hidden rounded-xl object-cover sm:w-full lg:order-last shadow-lg border border-border/30"
+              priority
             />
           </div>
         </div>
